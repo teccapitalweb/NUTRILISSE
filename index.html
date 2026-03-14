@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUTRILISSE — Formación en Nutrición y Alimentación</title>
+    <meta name="description" content="NUTRILISSE: Consultora comprometida con tu formación integral en alimentación y nutrición. Cursos online con certificación.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #54582f;
+            --primary-dark: #272b00;
+            --primary-mid: #86895d;
+            --primary-light: #bec092;
+            --secondary: #f8fbca;
+            --white: #fefffe;
+            --offwhite: #f5f5f0;
+            --text-dark: #1a1a1a;
+            --text-mid: #4a4a4a;
+            --text-light: #7a7a7a;
+            --shadow-sm: 0 2px 8px rgba(39,43,0,.08);
+            --shadow-md: 0 8px 30px rgba(39,43,0,.12);
+            --shadow-lg: 0 20px 60px rgba(39,43,0,.15);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: .35s cubic-bezier(.4,0,.2,1);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text-dark);
+            background: var(--offwhite);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(254,255,254,.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(84,88,47,.08);
+            transition: var(--transition);
+        }
+        .navbar.scrolled {
+            background: rgba(254,255,254,.95);
+            box-shadow: var(--shadow-sm);
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .nav-logo img {
+            height: 44px;
+            width: auto;
+            border-radius: 50%;
+        }
+        .nav-logo span {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--primary);
+            letter-spacing: .5px;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-mid);
+            font-size: .9rem;
+            font-weight: 500;
+            letter-spacing: .3px;
+            position: relative;
+            transition: var(--transition);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            background: var(--primary);
+            color: var(--secondary) !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: .85rem;
+            letter-spacing: .5px;
+        }
+        .nav-cta::after { display: none !important; }
+        .nav-cta:hover { background: var(--primary-dark) !important; color: var(--secondary) !important; }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+        .hamburger span {
+            display: block;
+            width: 24px; height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(160deg, var(--offwhite) 0%, var(--secondary) 50%, rgba(190,192,146,.3) 100%);
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -30%;
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(84,88,47,.06) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: heroFloat 20s ease-in-out infinite;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%; left: -20%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(248,251,202,.4) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: heroFloat 15s ease-in-out infinite reverse;
+        }
+        @keyframes heroFloat {
+            0%, 100% { transform: translate(0,0); }
+            50% { transform: translate(30px,-30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 780px;
+            padding: 120px 24px 80px;
+            animation: fadeUp .8s ease-out;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-logo-img {
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow-md);
+            border: 4px solid rgba(255,255,255,.8);
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 6vw, 4.2rem);
+            font-weight: 700;
+            color: var(--primary-dark);
+            letter-spacing: 3px;
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-mid);
+            line-height: 1.8;
+            margin-bottom: 16px;
+            font-weight: 400;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-cta-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 36px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: .95rem;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            letter-spacing: .3px;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: var(--secondary);
+            box-shadow: 0 4px 20px rgba(84,88,47,.3);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(39,43,0,.35);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounce 2s infinite;
+        }
+        .scroll-indicator svg { width: 28px; height: 28px; stroke: var(--primary-mid); }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ===== SECTIONS COMMON ===== */
+        section { padding: 100px 24px; }
+        .section-inner { max-width: 1200px; margin: 0 auto; }
+        .section-tag {
+            display: inline-block;
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--primary);
+            background: var(--secondary);
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-mid);
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        /* ===== BENEFITS ===== */
+        .benefits { background: var(--white); }
+        .benefits-header { text-align: center; margin-bottom: 60px; }
+        .benefits-header .section-desc { margin: 0 auto; }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .benefit-card {
+            background: var(--offwhite);
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .benefit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(84,88,47,.08);
+        }
+        .benefit-card:hover::before { opacity: 1; }
+        .benefit-emoji {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .benefit-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        .benefit-card p {
+            font-size: .9rem;
+            color: var(--text-mid);
+            line-height: 1.7;
+        }
+
+        /* ===== COURSES ===== */
+        .courses { background: var(--offwhite); }
+        .courses-header { text-align: center; margin-bottom: 60px; }
+        .courses-header .section-desc { margin: 0 auto; }
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .course-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(84,88,47,.05);
+        }
+        .course-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+        .course-card-img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .course-card:hover .course-card-img {
+            transform: scale(1.03);
+        }
+        .course-card-img-wrap {
+            overflow: hidden;
+            position: relative;
+        }
+        .course-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(39,43,0,.6) 0%, transparent 50%);
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+        .course-card:hover .course-card-overlay { opacity: 1; }
+        .course-card-overlay span {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: .85rem;
+            letter-spacing: .5px;
+        }
+        .course-card-body { padding: 20px; }
+        .course-card-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+        .course-card-body .ponente {
+            font-size: .8rem;
+            color: var(--primary-mid);
+            font-weight: 500;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.55);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity .3s ease;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal {
+            background: var(--white);
+            border-radius: var(--radius);
+            max-width: 520px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalIn .35s ease;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(.92) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-close {
+            position: absolute;
+            top: 16px; right: 16px;
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.9);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .modal-close:hover { background: var(--secondary); transform: rotate(90deg); }
+        .modal-close svg { width: 18px; height: 18px; stroke: var(--text-dark); }
+        .modal-img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+        .modal-body { padding: 28px; }
+        .modal-body h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+        .modal-ponente {
+            font-size: .85rem;
+            color: var(--primary-mid);
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .modal-desc {
+            font-size: .95rem;
+            color: var(--text-mid);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .modal-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        .modal-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--secondary);
+            color: var(--primary-dark);
+            font-size: .78rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 50px;
+            letter-spacing: .2px;
+        }
+        .modal-badge svg { width: 14px; height: 14px; stroke: var(--primary); flex-shrink: 0; }
+        .btn-whatsapp {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px;
+            background: #25D366;
+            color: #fff;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: .95rem;
+            text-decoration: none;
+            transition: var(--transition);
+            letter-spacing: .3px;
+        }
+        .btn-whatsapp:hover {
+            background: #1da851;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37,211,102,.35);
+        }
+        .btn-whatsapp svg { width: 22px; height: 22px; fill: #fff; }
+
+        /* ===== CONTACT ===== */
+        .contact { background: var(--white); }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+        .contact-info { padding-top: 10px; }
+        .contact-info p {
+            font-size: 1.05rem;
+            color: var(--text-mid);
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+        .contact-links { display: flex; flex-direction: column; gap: 16px; }
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: .95rem;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            background: var(--offwhite);
+        }
+        .contact-link:hover { background: var(--secondary); transform: translateX(4px); }
+        .contact-link-icon {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .contact-link-icon svg { width: 20px; height: 20px; stroke: var(--secondary); fill: none; }
+        .contact-link-icon .fill-icon { fill: var(--secondary); stroke: none; }
+
+        .contact-form {
+            background: var(--offwhite);
+            padding: 40px;
+            border-radius: var(--radius);
+        }
+        .contact-form h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 24px;
+        }
+        .form-group { margin-bottom: 18px; }
+        .form-group label {
+            display: block;
+            font-size: .85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid rgba(84,88,47,.12);
+            border-radius: var(--radius-sm);
+            font-family: 'DM Sans', sans-serif;
+            font-size: .95rem;
+            color: var(--text-dark);
+            background: var(--white);
+            transition: var(--transition);
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(84,88,47,.08);
+        }
+        .form-group textarea { resize: vertical; min-height: 110px; }
+        .form-submit {
+            width: 100%;
+            margin-top: 6px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--primary-dark);
+            color: rgba(248,251,202,.7);
+            padding: 60px 24px 30px;
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+        .footer-brand .nav-logo { margin-bottom: 16px; }
+        .footer-brand .nav-logo span { color: var(--secondary); }
+        .footer-brand p {
+            font-size: .9rem;
+            line-height: 1.7;
+            max-width: 320px;
+        }
+        .footer h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--secondary);
+            font-size: 1.05rem;
+            margin-bottom: 18px;
+        }
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .footer-links a {
+            color: rgba(248,251,202,.6);
+            text-decoration: none;
+            font-size: .88rem;
+            transition: var(--transition);
+        }
+        .footer-links a:hover { color: var(--secondary); }
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .footer-social a {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: rgba(248,251,202,.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .footer-social a:hover { background: var(--primary); }
+        .footer-social a svg { width: 18px; height: 18px; fill: var(--secondary); }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-top: 24px;
+            border-top: 1px solid rgba(248,251,202,.1);
+            text-align: center;
+            font-size: .82rem;
+        }
+
+        /* ===== WHATSAPP FLOAT ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px; right: 28px;
+            width: 60px; height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 24px rgba(37,211,102,.4);
+            z-index: 999;
+            transition: var(--transition);
+            animation: whatsappPulse 2s infinite;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(37,211,102,.5);
+        }
+        .whatsapp-float svg { width: 30px; height: 30px; fill: #fff; }
+        @keyframes whatsappPulse {
+            0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,.4); }
+            50% { box-shadow: 0 6px 24px rgba(37,211,102,.6), 0 0 0 12px rgba(37,211,102,.1); }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .6s ease, transform .6s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+            .courses-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links { 
+                display: none;
+                position: absolute;
+                top: 72px; left: 0; right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 24px;
+                gap: 20px;
+                box-shadow: var(--shadow-md);
+                border-radius: 0 0 var(--radius) var(--radius);
+            }
+            .nav-links.active { display: flex; }
+            .hamburger { display: flex; }
+            .hero-content { padding: 100px 20px 80px; }
+            .hero h1 { letter-spacing: 1px; }
+            .benefits-grid { grid-template-columns: 1fr; gap: 16px; }
+            .courses-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+            .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+            .contact-form { padding: 28px; }
+            .footer-inner { grid-template-columns: 1fr; gap: 30px; }
+            section { padding: 70px 20px; }
+            .modal { max-width: 95%; }
+        }
+        @media (max-width: 480px) {
+            .courses-grid { grid-template-columns: 1fr; }
+            .hero-cta-group { flex-direction: column; align-items: center; }
+            .btn { width: 100%; justify-content: center; max-width: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">
+            <img src="img/logo.jpg" alt="Nutrilisse Logo">
+            <span>NUTRILISSE</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#beneficios">Beneficios</a></li>
+            <li><a href="#cursos">Cursos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="https://wa.me/5212211832034?text=Hola%2C%20me%20interesa%20obtener%20información%20sobre%20los%20cursos%20de%20NUTRILISSE" target="_blank" class="nav-cta">Inscríbete</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menú">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <img src="img/logo.jpg" alt="Nutrilisse" class="hero-logo-img">
+        <h1>NUTRILISSE</h1>
+        <p class="hero-subtitle">En <strong>NUTRILISSE</strong> somos una consultora comprometida con brindarte formación y orientación integral en alimentación y nutrición. Nuestro objetivo es ser tu aliado confiable en el desarrollo de conocimientos y hábitos que contribuyan al bienestar y la salud.</p>
+        <p class="hero-subtitle">Te capacitamos en nutrición para que aprendas sobre alimentación saludable, dietas, y mucho más. Nuestros cursos están diseñados para que tomes control de tu salud y bienestar, proporcionando herramientas prácticas y actualizadas que te ayudarán a llevar un estilo de vida saludable.</p>
+        <p class="hero-subtitle" style="font-weight:600; color:var(--primary); font-size:1.15rem;">¡Únete a nuestros cursos y mejora tu salud!</p>
+        <div class="hero-cta-group">
+            <a href="#cursos" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Ver Cursos
+            </a>
+            <a href="https://wa.me/5212211832034?text=Hola%2C%20me%20interesa%20obtener%20información%20sobre%20los%20cursos%20de%20NUTRILISSE" target="_blank" class="btn btn-outline">
+                Contáctanos
+            </a>
+        </div>
+    </div>
+    <div class="scroll-indicator">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/></svg>
+    </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits" id="beneficios">
+    <div class="section-inner">
+        <div class="benefits-header reveal">
+            <span class="section-tag">¿Por qué elegirnos?</span>
+            <h2 class="section-title">Tu formación en nutrición<br>comienza aquí</h2>
+            <p class="section-desc">Descubre las razones por las que cientos de profesionales y entusiastas de la salud confían en NUTRILISSE.</p>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card reveal">
+                <span class="benefit-emoji">🧑‍🏫</span>
+                <h3>Formación especializada y actualizada</h3>
+                <p>Nuestros cursos están diseñados para nutriólogos, nutricionistas y cualquier persona interesada en mejorar sus conocimientos sobre nutrición, desde principiantes hasta expertos.</p>
+            </div>
+            <div class="benefit-card reveal">
+                <span class="benefit-emoji">📚</span>
+                <h3>Cursos accesibles para todos los niveles</h3>
+                <p>Ofrecemos formación adaptada a tus necesidades, ya sea que tengas poca experiencia, nula o incluso mucha práctica en el área. Te guiamos desde los fundamentos hasta las últimas tendencias.</p>
+            </div>
+            <div class="benefit-card reveal">
+                <span class="benefit-emoji">💻</span>
+                <h3>Plataforma online</h3>
+                <p>Aprende a tu propio ritmo, desde cualquier lugar. Nuestros cursos online permiten acceder a contenido exclusivo en el momento que te sea más conveniente, sin limitaciones.</p>
+            </div>
+            <div class="benefit-card reveal">
+                <span class="benefit-emoji">👩‍⚕️</span>
+                <h3>Expertos en la materia</h3>
+                <p>Cada uno de nuestros cursos es impartido por profesionales altamente calificados, con experiencia real en el campo de la nutrición y la salud.</p>
+            </div>
+            <div class="benefit-card reveal">
+                <span class="benefit-emoji">💪</span>
+                <h3>Desarrollo profesional y personal</h3>
+                <p>Ya sea que quieras especializarte, mejorar tus hábitos alimenticios o compartir tu conocimiento con otros, NUTRILISSE te brinda las herramientas necesarias para tu crecimiento.</p>
+            </div>
+            <div class="benefit-card reveal">
+                <span class="benefit-emoji">🤝</span>
+                <h3>Comunidad activa</h3>
+                <p>Al unirte a nuestros cursos, serás parte de una comunidad de profesionales y aprendices apasionados por la nutrición. Comparte experiencias y crece junto a otros.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses" id="cursos">
+    <div class="section-inner">
+        <div class="courses-header reveal">
+            <span class="section-tag">Nuestros Cursos</span>
+            <h2 class="section-title">Catálogo de formación</h2>
+            <p class="section-desc">Explora nuestros cursos especializados en nutrición y alimentación. Haz clic en cualquier curso para más información.</p>
+        </div>
+        <div class="courses-grid" id="coursesGrid"></div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contacto">
+    <div class="section-inner">
+        <div class="contact-grid">
+            <div class="contact-info reveal">
+                <span class="section-tag">Contacto</span>
+                <h2 class="section-title">¿Listo para empezar?</h2>
+                <p>Estamos aquí para resolver todas tus dudas. Contáctanos por cualquiera de nuestros canales y te atenderemos con gusto.</p>
+                <div class="contact-links">
+                    <a href="https://wa.me/5212211832034?text=Hola%2C%20me%20interesa%20obtener%20información%20sobre%20los%20cursos%20de%20NUTRILISSE" target="_blank" class="contact-link">
+                        <div class="contact-link-icon">
+                            <svg class="fill-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 0 1-4.243-1.214l-.295-.18-2.866.852.852-2.866-.18-.295A8 8 0 1 1 12 20z"/></svg>
+                        </div>
+                        <span>+52 1 221 183 2034</span>
+                    </a>
+                    <a href="mailto:nutrilissemx@gmail.com" class="contact-link">
+                        <div class="contact-link-icon">
+                            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        </div>
+                        <span>nutrilissemx@gmail.com</span>
+                    </a>
+                    <a href="https://www.instagram.com/nutrilissemx" target="_blank" class="contact-link">
+                        <div class="contact-link-icon">
+                            <svg class="fill-icon" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                        </div>
+                        <span>@nutrilissemx</span>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61587336748522" target="_blank" class="contact-link">
+                        <div class="contact-link-icon">
+                            <svg class="fill-icon" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </div>
+                        <span>Facebook NUTRILISSE</span>
+                    </a>
+                </div>
+            </div>
+            <div class="contact-form reveal">
+                <h3>Envíanos un mensaje</h3>
+                <div class="form-group">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" placeholder="tu@correo.com">
+                </div>
+                <div class="form-group">
+                    <label for="curso-interes">Curso de interés</label>
+                    <select id="curso-interes">
+                        <option value="">Selecciona un curso</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" placeholder="¿En qué podemos ayudarte?"></textarea>
+                </div>
+                <button class="btn btn-primary form-submit" onclick="sendFormWhatsApp()">
+                    Enviar por WhatsApp
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <a href="#" class="nav-logo">
+                <img src="img/logo.jpg" alt="Nutrilisse" style="border-radius:50%;">
+                <span>NUTRILISSE</span>
+            </a>
+            <p>Tu aliado confiable en formación integral en alimentación y nutrición. Cursos online con certificación.</p>
+            <div class="footer-social">
+                <a href="https://www.facebook.com/profile.php?id=61587336748522" target="_blank" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/nutrilissemx" target="_blank" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                </a>
+            </div>
+        </div>
+        <div>
+            <h4>Navegación</h4>
+            <ul class="footer-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#beneficios">Beneficios</a></li>
+                <li><a href="#cursos">Cursos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Contacto</h4>
+            <ul class="footer-links">
+                <li><a href="tel:+5212211832034">+52 1 221 183 2034</a></li>
+                <li><a href="mailto:nutrilissemx@gmail.com">nutrilissemx@gmail.com</a></li>
+                <li><a href="https://www.instagram.com/nutrilissemx" target="_blank">@nutrilissemx</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 NUTRILISSE. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<!-- WHATSAPP FLOATING -->
+<a href="https://wa.me/5212211832034?text=Hola%2C%20me%20interesa%20obtener%20información%20sobre%20los%20cursos%20de%20NUTRILISSE" target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+</a>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+        <button class="modal-close" onclick="closeModal()" aria-label="Cerrar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <img class="modal-img" id="modalImg" src="" alt="">
+        <div class="modal-body">
+            <h2 id="modalTitle"></h2>
+            <p class="modal-ponente" id="modalPonente"></p>
+            <p class="modal-desc" id="modalDesc"></p>
+            <div class="modal-badges">
+                <span class="modal-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Modalidad Online
+                </span>
+                <span class="modal-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 10 3 12 0v-5"/></svg>
+                    Certificado con valor curricular
+                </span>
+                <span class="modal-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 3v18"/></svg>
+                    QR Verificable
+                </span>
+                <span class="modal-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+                    Folio único de registro
+                </span>
+                <span class="modal-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Reconocimiento
+                </span>
+            </div>
+            <a class="btn-whatsapp" id="modalWhatsApp" href="#" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+                Solicitar información por WhatsApp
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+// ===== COURSES DATA =====
+const courses = [
+    {
+        id: 1,
+        title: "Dietoterapia en Trastornos Digestivos",
+        ponente: "L.N. Minerva Hernández Flores",
+        img: "img/cursos/trastornos.jpg",
+        desc: "Aprende las estrategias dietéticas más efectivas para el manejo de trastornos digestivos comunes. Desde el reflujo gastroesofágico hasta el síndrome de intestino irritable, domina los protocolos nutricionales que marcan la diferencia en la salud gastrointestinal de tus pacientes."
+    },
+    {
+        id: 2,
+        title: "Nutrición en Autismo: Estrategias Terapéuticas Funcionales",
+        ponente: "L.N. Rocío Pérez Jean",
+        img: "img/cursos/autismo.jpg",
+        desc: "Conoce las intervenciones nutricionales especializadas para personas dentro del espectro autista. Aborda selectividad alimentaria, deficiencias nutricionales frecuentes y estrategias terapéuticas funcionales basadas en evidencia para mejorar la calidad de vida."
+    },
+    {
+        id: 3,
+        title: "Nutrición para la Prevención del Sobrepeso y la Obesidad",
+        ponente: "Mtra. Griselle Díaz Denicia",
+        img: "img/cursos/obesidad.jpg",
+        desc: "Profundiza en las estrategias nutricionales preventivas y terapéuticas para combatir el sobrepeso y la obesidad. Aprende a diseñar planes alimentarios efectivos, comprender la fisiopatología y aplicar enfoques integrales para el control de peso."
+    },
+    {
+        id: 4,
+        title: "Nutrición Pediátrica Integral",
+        ponente: "L.N. Minerva Hernández Flores",
+        img: "img/cursos/pediatrica.jpg",
+        desc: "Domina los fundamentos de la alimentación infantil desde la lactancia hasta la adolescencia. Aborda requerimientos nutricionales por etapa de desarrollo, detección temprana de deficiencias y estrategias para fomentar hábitos alimentarios saludables desde la infancia."
+    },
+    {
+        id: 5,
+        title: "Nutrición y Entrenamiento para Estética Corporal",
+        ponente: "Lic. Marco Antonio Robles Ramírez",
+        img: "img/cursos/entrenamiento.jpg",
+        desc: "Integra nutrición y ejercicio de manera estratégica para objetivos de composición corporal. Aprende sobre periodización nutricional, suplementación deportiva y la ciencia detrás de la transformación corporal de forma saludable y sostenible."
+    },
+    {
+        id: 6,
+        title: "Salud Intestinal y Microbioma",
+        ponente: "L.N. Rocío Pérez Jean",
+        img: "img/cursos/intestinal.jpg",
+        desc: "Explora el fascinante mundo del microbioma intestinal y su impacto en la salud integral. Descubre cómo la alimentación modula la flora intestinal, los probióticos y prebióticos clave, y las intervenciones nutricionales para restaurar el equilibrio digestivo."
+    },
+    {
+        id: 7,
+        title: "Nutrición Deportiva para Rendimiento y Recuperación",
+        ponente: "Lic. Marco Antonio Robles Ramírez",
+        img: "img/cursos/rendimiento.jpg",
+        desc: "Optimiza el rendimiento deportivo y acelera la recuperación mediante estrategias nutricionales avanzadas. Cubre hidratación, timing de nutrientes, suplementación basada en evidencia y planes personalizados según disciplina y nivel competitivo."
+    },
+    {
+        id: 8,
+        title: "Terapias Nutricionales en la Prevención de Cáncer",
+        ponente: "Lic. Maribel López Vázquez",
+        img: "img/cursos/cancer.jpg",
+        desc: "Conoce el papel fundamental de la nutrición en la prevención y el acompañamiento durante tratamientos oncológicos. Estudia los alimentos protectores, antiinflamatorios y las estrategias dietéticas que la evidencia científica respalda en la lucha contra el cáncer."
+    },
+    {
+        id: 9,
+        title: "Alimentación Aplicada al Deporte y Fitness",
+        ponente: "Lic. Missael Patricio Petronilo",
+        img: "img/cursos/deporte-fitness.jpg",
+        desc: "Diseña planes de alimentación específicos para deportistas y personas activas. Aprende sobre nutrición pre, durante y post-entrenamiento, cálculo de requerimientos energéticos y cómo optimizar el rendimiento físico a través de la alimentación."
+    },
+    {
+        id: 10,
+        title: "Control de Porciones y Macronutrientes",
+        ponente: "Lic. Eduardo Said Alejo Arriaga",
+        img: "img/cursos/porciones.jpg",
+        desc: "Domina las técnicas para el manejo correcto de porciones y el balance de macronutrientes. Aprende métodos prácticos de medición, equivalencias alimentarias y cómo educar a tus pacientes para mantener una alimentación equilibrada y sostenible."
+    },
+    {
+        id: 11,
+        title: "Nutrición Clínica para Enfermedades Crónicas",
+        ponente: "Lic. Edith Michelle Pérez Andrade",
+        img: "img/cursos/clinica-cronicas.jpg",
+        desc: "Aborda el manejo nutricional integral de enfermedades crónicas como diabetes, hipertensión y dislipidemias. Aprende a diseñar intervenciones dietéticas personalizadas que mejoren el pronóstico y la calidad de vida de tus pacientes."
+    },
+    {
+        id: 12,
+        title: "Nutrición Enteral y Parenteral",
+        ponente: "Lic. Edith Michelle Pérez Andrade",
+        img: "img/cursos/enteral-parenteral.jpg",
+        desc: "Conoce a fondo los sistemas de soporte nutricional artificial. Desde la selección de fórmulas enterales hasta el cálculo de nutrición parenteral, adquiere las competencias clínicas necesarias para el manejo seguro y efectivo del paciente crítico."
+    },
+    {
+        id: 13,
+        title: "Nutrición y Salud Mental",
+        ponente: "Lic. Marco Antonio Robles Ramírez",
+        img: "img/cursos/salud-mental.jpg",
+        desc: "Descubre la conexión entre lo que comemos y nuestra salud mental. Estudia el eje intestino-cerebro, los nutrientes clave para el bienestar emocional y las estrategias alimentarias que apoyan el tratamiento de la ansiedad, depresión y otros trastornos."
+    },
+    {
+        id: 14,
+        title: "Nutrición y Salud Mental en el Adulto Mayor",
+        ponente: "Lic. Iris Eloisa Berthely Serrano",
+        img: "img/cursos/salud-mental-adulto.jpg",
+        desc: "Especialízate en el cuidado nutricional del adulto mayor con enfoque en salud mental. Aborda sarcopenia, deterioro cognitivo, depresión geriátrica y las intervenciones dietéticas que preservan la autonomía y la calidad de vida en la tercera edad."
+    },
+    {
+        id: 15,
+        title: "Dieta para Ganancia Muscular",
+        ponente: "Lic. Cristian Iván Santiago Núñez",
+        img: "img/cursos/ganancia-muscular.jpg",
+        desc: "Aprende a diseñar planes de alimentación enfocados en el crecimiento muscular. Cubre distribución de macronutrientes, timing de comidas, suplementación efectiva y estrategias nutricionales para maximizar la síntesis proteica y la hipertrofia muscular."
+    }
+];
+
+// ===== RENDER COURSES =====
+const grid = document.getElementById('coursesGrid');
+const select = document.getElementById('curso-interes');
+
+courses.forEach((c, i) => {
+    // Course card
+    const card = document.createElement('div');
+    card.className = 'course-card reveal';
+    card.style.animationDelay = `${i * 0.05}s`;
+    card.onclick = () => openModal(c);
+    card.innerHTML = `
+        <div class="course-card-img-wrap">
+            <img class="course-card-img" src="${c.img}" alt="${c.title}" loading="lazy">
+            <div class="course-card-overlay"><span>Ver detalles →</span></div>
+        </div>
+        <div class="course-card-body">
+            <h3>${c.title}</h3>
+            <p class="ponente">${c.ponente}</p>
+        </div>
+    `;
+    grid.appendChild(card);
+
+    // Select option
+    const opt = document.createElement('option');
+    opt.value = c.title;
+    opt.textContent = c.title;
+    select.appendChild(opt);
+});
+
+// ===== MODAL =====
+function openModal(c) {
+    document.getElementById('modalImg').src = c.img;
+    document.getElementById('modalImg').alt = c.title;
+    document.getElementById('modalTitle').textContent = c.title;
+    document.getElementById('modalPonente').textContent = `Impartido por: ${c.ponente}`;
+    document.getElementById('modalDesc').textContent = c.desc;
+    const msg = encodeURIComponent(`Hola, me interesa el curso de "${c.title}" de NUTRILISSE. ¿Podrían darme más información?`);
+    document.getElementById('modalWhatsApp').href = `https://wa.me/5212211832034?text=${msg}`;
+    document.getElementById('modalOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+}
+document.getElementById('modalOverlay').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeModal();
+});
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+});
+
+// ===== FORM -> WHATSAPP =====
+function sendFormWhatsApp() {
+    const nombre = document.getElementById('nombre').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const curso = document.getElementById('curso-interes').value;
+    const mensaje = document.getElementById('mensaje').value.trim();
+    let text = `Hola NUTRILISSE, me comunico desde su página web.\n\n`;
+    if (nombre) text += `*Nombre:* ${nombre}\n`;
+    if (email) text += `*Email:* ${email}\n`;
+    if (curso) text += `*Curso de interés:* ${curso}\n`;
+    if (mensaje) text += `*Mensaje:* ${mensaje}\n`;
+    window.open(`https://wa.me/5212211832034?text=${encodeURIComponent(text)}`, '_blank');
+}
+
+// ===== NAVBAR SCROLL =====
+window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ===== HAMBURGER =====
+document.getElementById('hamburger').addEventListener('click', function() {
+    this.classList.toggle('active');
+    document.getElementById('navLinks').classList.toggle('active');
+});
+// Close menu on link click
+document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+        document.getElementById('hamburger').classList.remove('active');
+        document.getElementById('navLinks').classList.remove('active');
+    });
+});
+
+// ===== SCROLL REVEAL =====
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
